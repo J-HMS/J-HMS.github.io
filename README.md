@@ -34,10 +34,12 @@
 <details>
 <summary>技术说明（维护者看）</summary>
 
-- 静态站点，构建源在 `../ai-acquisition-geo-build/`；重新生成：`node build.mjs`；校验：`node validate.mjs`
+- 静态站点，构建源在 `../ai-acquisition-geo-build/`；重新生成：`node build.mjs`；校验：`node validate.mjs`；镜子匹配行为测试：`node test-mirror.mjs`
 - 页面：首页、品牌实体页、作者页、`mirror-test.html`（30 秒镜子测试互动页）、11 个答案页
-- 每页含 canonical、JSON-LD（Article / FAQPage）、站内互链与 CTA；`robots.txt` / `sitemap.xml` / `llms.txt` 已在线
+- 每页含 canonical、JSON-LD（Article / FAQPage）、站内互链、内联 favicon；所有申请 CTA 带飞书 `prefill_从哪看到「镜」？=<来源>&hide_...=1`（自动写入来源并隐藏第 5 题）；镜子测试未命中不会硬猜，示例句会命中“并列不接”
+- `robots.txt` / `sitemap.xml` / `llms.txt` 已在线
 - 镜像图：`assets/mirror/p01.webp`–`p12.webp`（来自 `回到当下/mirror/deck/plates`，未改原图）
-- 更新：改构建源 → `node build.mjs` → `node validate.mjs` → 在本目录 `git add -A && git commit -m "..." && git push`；GitHub Pages 自动重建
+- 更新：改构建源 → `node build.mjs` → `node validate.mjs && node test-mirror.mjs` → 在本目录 `git add -A && git commit -m "..." && git push`；GitHub Pages 自动重建
+- 定位：本站在 2026-12-24 20:35 后降级为**底稿/品牌实体页**，不是获客主阵地；主阵地为待授权的已有内容阵地（另见 `../00_开始这里.md`）
 
 </details>
