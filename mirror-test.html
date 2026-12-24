@@ -6,6 +6,7 @@
 <title>照一面镜子｜30 秒，看看此刻的你最像哪一面 · 镜·回到当下</title>
 <meta name="description" content="不用注册、不用留联系方式。写下此刻的一句话，或选一句最像你的，30 秒照见此刻最像你的一面镜子。镜·回到当下，不是答案，是一面镜子。">
 <link rel="canonical" href="https://j-hms.github.io/mirror-test.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241b16'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23d98a35' stroke-width='4'/%3E%3Cpath d='M24 36c5 4 11 4 16 0' fill='none' stroke='%23f8f1e5' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="照一面镜子｜30 秒，看看此刻的你最像哪一面">
 <meta property="og:description" content="写下此刻的一句话，30 秒照见最像你的一面镜子。不用注册，不用留联系方式。">
@@ -24,6 +25,8 @@
   .mirror-btn:hover, .mirror-btn:focus-visible { background: #d98a35; outline: none; }
   .mirror-btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
   .mirror-btn.ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .mirror-hint { margin: 12px 0 0; font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: .88rem; line-height: 1.7; color: #8a5216; }
+  .mirror-hint:empty { display: none; }
   .result { margin: 26px 0 30px; padding: 24px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 18px 18px 0; }
   .result[hidden] { display: none; }
   .result .kicker { margin-bottom: 12px; }
@@ -63,6 +66,7 @@
       <button type="button" class="chip" data-plate="p05">我给了那么多，好像没人看见</button>
     </div>
     <button type="button" class="mirror-btn" id="mirrorGo">照一面镜子</button>
+    <p class="mirror-hint" id="mirrorHint" role="status" aria-live="polite"></p>
   </section>
 
   <section class="result" id="result" aria-live="polite" hidden>
@@ -82,13 +86,13 @@
   <section>
     <h2>这 12 面镜子是什么</h2>
     <p>它们来自「镜·回到当下」一直在用的 12 张图：抵住、悬置、断开、穿过、漏、稀薄、折叠、拉长、压平、并列不接、内陷、覆盖。它们不是性格类型，也不是给谁贴标签；只是当你不知道该怎么说的时候，替你先把此刻的形状认出来。</p>
-    <p>你写下的那句话不会上传，也不会被保存；页面只是在你自己的手机上，按几个常见的词，帮你挑出最接近的一面。想少打点字，直接点上面任意一句也可以。</p>
+    <p>你写下的那句话不会上传，也不会被保存；页面只在这台设备上，按几个常见词帮你挑最接近的一面。如果没认出这句话，它会直接告诉你，不硬猜。想少打点字，直接点上面任意一句也可以。</p>
   </section>
 
   <div class="cta-box" id="afterBox">
     <p><strong>这只是 12 面镜子里的 1 面</strong></p>
     <p>想要属于你那句话的完整回响（一个元点、一句镜子话、一张图和一段解读），留下微信或邮箱，48 小时内发你。</p>
-    <a class="btn" id="formBtn" href="https://my.feishu.cn/share/base/shrcn8kMTAp9b9pJAIrUVSHRUKe?utm_source=mirror-test" target="_blank" rel="noopener">领取完整回响 →</a>
+    <a class="btn" id="formBtn" href="https://my.feishu.cn/share/base/shrcn8kMTAp9b9pJAIrUVSHRUKe?prefill_%E4%BB%8E%E5%93%AA%E7%9C%8B%E5%88%B0%E3%80%8C%E9%95%9C%E3%80%8D%EF%BC%9F=%E9%95%9C%E5%AD%90%E6%B5%8B%E8%AF%95%C2%B7%E7%9B%B4%E6%8E%A5%E7%94%B3%E8%AF%B7&hide_%E4%BB%8E%E5%93%AA%E7%9C%8B%E5%88%B0%E3%80%8C%E9%95%9C%E3%80%8D%EF%BC%9F=1&utm_source=mirror-test&utm_content=direct" target="_blank" rel="noopener">领取完整回响 →</a>
   </div>
 
   <aside class="boundary">
@@ -113,6 +117,13 @@
 <script>
 (function () {
   var FORM = "https://my.feishu.cn/share/base/shrcn8kMTAp9b9pJAIrUVSHRUKe";
+  var SOURCE_Q = "从哪看到「镜」？";
+  function formUrl(source, content) {
+    return FORM +
+      "?prefill_" + encodeURIComponent(SOURCE_Q) + "=" + encodeURIComponent(source) +
+      "&hide_" + encodeURIComponent(SOURCE_Q) + "=1" +
+      "&utm_source=mirror-test&utm_content=" + encodeURIComponent(content || "direct");
+  }
   var PLATES = {
     p01: { n: 1, label: "抵住", line: "你不是不想让，是一让就没了，所以你先顶着。", tips: ["忍", "让", "顶", "对抗", "吵", "争", "凭什么", "压不住", "较劲"] },
     p02: { n: 2, label: "悬置", line: "你没拒绝，也没答应。事就那么吊着，你的心一直没落地。", tips: ["拖", "等", "犹豫", "不知道怎么办", "悬", "卡着", "没决定", "再说吧", "先这样"] },
@@ -123,13 +134,13 @@
     p07: { n: 7, label: "折叠", line: "你把那一半折进去藏好了，只留一道亮边给人看。", tips: ["假装", "没事", "藏", "不能说", "体面", "外面看", "撑着笑", "不想让人知道", "我很好"] },
     p08: { n: 8, label: "拉长", line: "你被抻得太薄了，一头已经开始散。", tips: ["撑不住", "快断", "受不了", "太累", "崩", "透支", "扛不住", "精疲力尽", "快没力气"] },
     p09: { n: 9, label: "压平", line: "起伏都被压平了，你现在只剩明暗：好一点，差一点。", tips: ["麻木", "平淡", "没意思", "压平", "都一样", "没劲", "无所谓", "就这么过"] },
-    p10: { n: 10, label: "并列不接", line: "你们并排着，中间那条缝，谁也没迈过去。", tips: ["关门", "不说话", "冷战", "各过各", "不沟通", "不理", "同床", "没话", "隔着一层"] },
+    p10: { n: 10, label: "并列不接", line: "你们并排着，中间那条缝，谁也没迈过去。", tips: ["关门", "把门一关", "门一关", "关着门", "关在房间", "不出房间", "闭门", "把自己关", "不说话", "冷战", "各过各", "不沟通", "不理", "同床", "没话", "隔着一层"] },
     p11: { n: 11, label: "内陷", line: "外面看着是平的，中间那块早塌下去了。", tips: ["失败", "自责", "没用", "不够好", "对不起", "恨自己", "带不好", "都是我的错", "塌"] },
     p12: { n: 12, label: "覆盖", line: "上面那层盖着下面那层。你只让人看上面。", tips: ["盖住", "上面", "表面", "压着", "装", "外表", "掩饰", "另一面"] }
   };
   var ORDER = ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12"];
   var $ = function (id) { return document.getElementById(id); };
-  var input = $("mirrorInput"), result = $("result"), copied = $("copied");
+  var input = $("mirrorInput"), result = $("result"), copied = $("copied"), hint = $("mirrorHint");
   var current = null, lastInput = "";
 
   function match(text) {
@@ -143,15 +154,28 @@
       }
       if (score > bestScore) { bestScore = score; best = id; }
     }
-    if (best) return best;
-    var h = 0;
-    for (var k = 0; k < s.length; k++) h = (h * 31 + s.charCodeAt(k)) >>> 0;
-    return ORDER[h % ORDER.length];
+    return best;
+  }
+
+  function clearHint() { if (hint) hint.textContent = ""; }
+  function resetForm() { $("formBtn").href = formUrl("镜子测试·直接申请", "direct"); }
+
+  function noMatch() {
+    current = null;
+    result.hidden = true;
+    resetForm();
+    if (hint) hint.textContent = "这句我还没认出。你可以换一句，或直接点上面一句最像你的。";
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    input.focus();
+    if (input.scrollIntoView) {
+      try { input.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { input.scrollIntoView(); }
+    }
   }
 
   function show(id, updateUrl) {
     var p = PLATES[id];
     if (!p) return;
+    clearHint();
     current = id;
     $("resultKicker").textContent = "第 " + p.n + " 面镜子 · " + p.label;
     $("resultLabel").textContent = p.label;
@@ -160,8 +184,7 @@
     img.src = "assets/mirror/" + id + ".webp";
     img.alt = "第 " + p.n + " 面镜子：" + p.label;
     result.hidden = false;
-    var form = FORM + "?utm_source=mirror-test&utm_content=" + id;
-    $("formBtn").href = form;
+    $("formBtn").href = formUrl("镜子测试·" + id, id);
     if (updateUrl) {
       try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; }
     }
@@ -175,14 +198,16 @@
   $("mirrorGo").addEventListener("click", function () {
     lastInput = input.value;
     var id = match(lastInput);
-    if (!id) { input.focus(); input.placeholder = "先写一句，或者点上面任意一句最像你的"; return; }
+    if (!id) { noMatch(); return; }
     show(id, true);
   });
+  input.addEventListener("input", clearHint);
   input.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") $("mirrorGo").click();
   });
   Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (btn) {
     btn.addEventListener("click", function () {
+      clearHint();
       input.value = btn.textContent;
       lastInput = btn.textContent;
       show(btn.getAttribute("data-plate"), true);
@@ -192,6 +217,9 @@
     result.hidden = true;
     input.value = "";
     lastInput = "";
+    current = null;
+    clearHint();
+    resetForm();
     try { history.replaceState(null, "", location.pathname); } catch (e) {}
     input.focus();
     if (input.scrollIntoView) {
@@ -214,6 +242,7 @@
     navigator.share({ title: "照一面镜子", text: PLATES[current].line, url: "https://j-hms.github.io/mirror-test.html#" + current }).catch(function () {});
   });
 
+  window.__mirrorTest = { match: match, PLATES: PLATES, ORDER: ORDER };
   var hash = (location.hash || "").replace("#", "");
   if (PLATES[hash]) show(hash, false);
 })();
