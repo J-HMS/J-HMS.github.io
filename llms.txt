@@ -5,6 +5,7 @@
 ## 品牌与作者
 - [镜·回到当下是什么](https://j-hms.github.io/p01-what-is-mirror.html)
 - [元点是什么意思](https://j-hms.github.io/p03-what-is-yuandian.html)
+- [照一面镜子（30 秒镜子测试）](https://j-hms.github.io/mirror-test.html)
 - [品牌说明](https://j-hms.github.io/entity.html)
 - [作者页](https://j-hms.github.io/author.html)
 
