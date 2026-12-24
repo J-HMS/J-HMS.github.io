@@ -20,4 +20,7 @@
 
 ## 发布
 
-把本目录内容放到可索引的静态托管根目录即可（例如 GitHub Pages 的 `J-HMS.github.io` 仓库）。发布前确认 `SITE_ORIGIN` 与实际域名一致，然后重新运行 `build.mjs`。
+- 线上地址：https://j-hms.github.io/
+- 仓库：https://github.com/J-HMS/J-HMS.github.io （main 分支根目录，`.nojekyll`）
+- 状态：14 页 + `robots.txt` / `sitemap.xml` / `llms.txt` 均已在线（HTTP 200）；已向 IndexNow 提交全部 URL
+- 更新方式：本地改完 `node build.mjs` 后，在本目录 `git add -A && git commit -m "..." && git push`；Pages 会自动重建（约 1 分钟）
